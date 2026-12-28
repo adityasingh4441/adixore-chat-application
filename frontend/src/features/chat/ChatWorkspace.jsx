@@ -11,6 +11,7 @@ import useMessageSearch from '../messages/hooks/useMessageSearch.js'
 import useMessageActions from '../messages/hooks/useMessageActions.js'
 import useSidebarResize from './hooks/useSidebarResize.js'
 import { api, socketUrl } from '../../services/api.js'
+import { getErrorMessage } from '../../utils/errorMessage.js'
 import ChatPanel from './components/ChatPanel.jsx'
 import ConversationSidebar from './components/ConversationSidebar.jsx'
 import '../../App.css'
@@ -165,7 +166,7 @@ export default function ChatWorkspace({ session, setSession, onLogout }) {
     if (!session?.token || !userId) return undefined
     request({ url: '/conversations' })
       .then(({ data }) => setConversations(data.conversations))
-      .catch((error) => setToast(error.response?.data?.message || 'Could not load your conversations.'))
+      .catch((error) => setToast(getErrorMessage(error, 'Could not load your conversations.')))
     const socket = io(socketUrl, { auth: { token: session.token }, reconnection: true })
     socketRef.current = socket
     socket.on('connect', () => setConnection('connected'))
@@ -192,7 +193,7 @@ export default function ChatWorkspace({ session, setSession, onLogout }) {
       setConversations((items) => {
         const match = items.find((item) => item._id === message.conversation)
         if (!match) {
-          loadConversations().catch((error) => setToast(error.response?.data?.message || 'Could not refresh conversations.'))
+          loadConversations().catch((error) => setToast(getErrorMessage(error, 'Could not refresh conversations.')))
           return items
         }
         return [{ ...match, lastMessage: message, updatedAt: message.createdAt }, ...items.filter((item) => item._id !== match._id)]
@@ -224,7 +225,7 @@ export default function ChatWorkspace({ session, setSession, onLogout }) {
       if (cancelled) return
       setMessages(data.messages)
       socketRef.current?.emit('messages:read', { conversationId: active._id })
-    }).catch((error) => setToast(error.response?.data?.message || 'Could not load messages.'))
+    }).catch((error) => setToast(getErrorMessage(error, 'Could not load messages.')))
     return () => { cancelled = true }
   }, [active?._id, session?.token, request])
 

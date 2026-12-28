@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { getErrorMessage } from '../../../utils/errorMessage.js'
 
 export default function useProfileSettings({
   user,
@@ -129,7 +130,7 @@ export default function useProfileSettings({
       closeAccountSettings()
       setToast('Account settings saved.')
     } catch (error) {
-      setAccountError(error.response?.data?.message || 'Could not save account settings.')
+      setAccountError(getErrorMessage(error, 'Could not save account settings.'))
     } finally {
       setAccountSaving(false)
     }

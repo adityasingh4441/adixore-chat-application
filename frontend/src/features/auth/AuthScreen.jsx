@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, LockKeyhole } from 'lucide-react'
 import { api } from '../../services/api.js'
 import BrandLogo from '../../components/BrandLogo.jsx'
+import { getErrorMessage } from '../../utils/errorMessage.js'
 
 export default function AuthScreen({ onLogin }) {
   const [register, setRegister] = useState(false)
@@ -17,7 +18,7 @@ export default function AuthScreen({ onLogin }) {
       const { data } = await api.post(`/auth/${register ? 'register' : 'login'}`, values)
       onLogin(data)
     } catch (requestError) {
-      setError(requestError.response?.data?.message || 'Unable to connect to the server.')
+      setError(getErrorMessage(requestError, 'Unable to connect to the server.'))
     } finally {
       setLoading(false)
     }

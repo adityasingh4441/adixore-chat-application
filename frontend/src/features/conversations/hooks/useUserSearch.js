@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getErrorMessage } from '../../../utils/errorMessage.js'
 
 export default function useUserSearch({ request, search, showSearch, token, setToast }) {
   const [results, setResults] = useState([])
@@ -11,7 +12,7 @@ export default function useUserSearch({ request, search, showSearch, token, setT
       setSearching(true)
       request({ url: '/users', params: { search: search.trim() } })
         .then(({ data }) => { if (!cancelled) setResults(data.users) })
-        .catch((error) => { if (!cancelled) setToast(error.response?.data?.message || 'Search is unavailable.') })
+        .catch((error) => { if (!cancelled) setToast(getErrorMessage(error, 'Search is unavailable.')) })
         .finally(() => { if (!cancelled) setSearching(false) })
     }, 250)
     return () => { cancelled = true; clearTimeout(timeout) }

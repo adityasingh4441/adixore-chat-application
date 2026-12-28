@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { getErrorMessage } from '../../../utils/errorMessage.js'
 
 export default function useMessageActions({
   active,
@@ -60,7 +61,7 @@ export default function useMessageActions({
         return [{ ...conversation, lastMessage: data.message, updatedAt: data.message.createdAt }, ...items.filter((item) => item._id !== conversation._id)]
       })
     } catch (error) {
-      setToast(error.response?.data?.message || `Could not upload ${file.name}.`)
+      setToast(getErrorMessage(error, `Could not upload ${file.name}.`))
     } finally {
       setUploading(false)
     }

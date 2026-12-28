@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { getErrorMessage } from '../../../utils/errorMessage.js'
 
 export default function useConversationActions({
   active,
@@ -39,7 +40,7 @@ export default function useConversationActions({
       setMessageQuery('')
       setSettingsOpen(false)
     } catch (error) {
-      setToast(error.response?.data?.message || 'Could not start a conversation.')
+      setToast(getErrorMessage(error, 'Could not start a conversation.'))
     }
   }
 
@@ -93,7 +94,7 @@ export default function useConversationActions({
       setConversations((items) => items.map(update))
       setToast('Conversation settings updated.')
     } catch (error) {
-      setToast(error.response?.data?.message || 'Could not update conversation settings.')
+      setToast(getErrorMessage(error, 'Could not update conversation settings.'))
     } finally {
       setSettingsSaving(false)
     }
@@ -107,7 +108,7 @@ export default function useConversationActions({
       await loadConversations()
       setToast('Your conversation history was cleared.')
     } catch (error) {
-      setToast(error.response?.data?.message || 'Could not clear conversation history.')
+      setToast(getErrorMessage(error, 'Could not clear conversation history.'))
     }
   }
 
@@ -124,7 +125,7 @@ export default function useConversationActions({
       setMobileChat(false)
       setToast('Conversation deleted from your list.')
     } catch (error) {
-      setToast(error.response?.data?.message || 'Could not delete conversation.')
+      setToast(getErrorMessage(error, 'Could not delete conversation.'))
     }
   }
 

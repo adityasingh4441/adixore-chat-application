@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getErrorMessage } from '../../../utils/errorMessage.js'
 
 export default function useMessageSearch({
   request,
@@ -23,7 +24,7 @@ export default function useMessageSearch({
       setLoading(true)
       request({ url: `/conversations/${conversationId}/search`, params: { q: query.trim() } })
         .then(({ data }) => { if (!cancelled) setResults(data.messages) })
-        .catch((error) => { if (!cancelled) setToast(error.response?.data?.message || 'Message search is unavailable.') })
+        .catch((error) => { if (!cancelled) setToast(getErrorMessage(error, 'Message search is unavailable.')) })
         .finally(() => { if (!cancelled) setLoading(false) })
     }, 250)
     return () => { cancelled = true; clearTimeout(timeout) }
@@ -43,7 +44,7 @@ export default function useMessageSearch({
         const { data } = await request({ url: `/conversations/${conversationId}/messages`, params: { before } })
         setMessages(data.messages)
       } catch (error) {
-        setToast(error.response?.data?.message || 'Could not open that message.')
+        setToast(getErrorMessage(error, 'Could not open that message.'))
         return
       }
     }
