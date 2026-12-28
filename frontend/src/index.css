@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', sans-serif;
+  color: #282727;
+  background: #f7f6f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --ink: #282727;
+  --muted: #999693;
+  --paper: #fffefa;
+  --coral: #e7836a;
+  --line: #eeece8;
+  --sage: #748b79;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    color: #f1eae5;
+    background: #191716;
+    --ink: #f1eae5;
+    --muted: #aa9f97;
+    --paper: #211e1c;
+    --coral: #e98b73;
+    --line: #3d3631;
+    --sage: #94b69c;
+    --dark-page: #191716;
+    --dark-surface: #211e1c;
+    --dark-raised: #292421;
+    --dark-soft: #322c28;
+    --dark-border: #3d3631;
+    --dark-text: #f1eae5;
+    --dark-secondary: #d0c5bc;
+    --dark-muted: #aa9f97;
+    --dark-input: #26211e;
+    --dark-incoming: #302a26;
+    --dark-accent-soft: #3a2925;
+  }
+
+  body { background: var(--dark-page); }
+  button:focus-visible, input:focus-visible { outline-color: var(--coral); }
+  ::selection { background: #75483c; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid #e7836a; outline-offset: 2px; }
+::selection { background: #f5d5ca; }
